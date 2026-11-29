@@ -1,93 +1,80 @@
-# Martijn
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="Martijn Miedema, software developer. Focus: platforms and infrastructure. Currently: PIA Service B.V. Based in: Joure, the Netherlands. Building: connlog.">
+</picture>
 
-![Location](https://img.shields.io/badge/Netherlands-black?style=flat&logo=googlemaps&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
+I design and build business software end to end: the application, its sign-in and integrations, and the servers, network and CI it runs on.
 
-Full-stack software engineer from the Netherlands. I build self-hosted, privacy-first tools — mostly with TypeScript, Next.js, and PostgreSQL on hardened Linux infrastructure.
+I care about software that works for real people and real businesses. No fluff, no demos: production or nothing.
 
-I care about software that works for real people and real businesses. No fluff, no demos — production or nothing.
+## Work
 
-### Certifications
+Software developer at **PIA Service B.V.** in Joure. I design the company’s platform, the services it is split into, and the infrastructure underneath.
 
-<a href="https://www.credly.com/badges/a6bda67e-3f5f-4676-bd97-8fb430008759/public_url">
-  <img src="assets/nis2-lead-implementor.png" alt="NIS2 Lead Implementor" width="100" />
-</a>
+### PIA Solutions platform
 
----
+<sub>Next.js, React, TypeScript, Prisma, PostgreSQL, Zod</sub>
 
-## What I'm Building
+A multi-tenant business platform for digital ordering, case management and a portal for sales partners worldwide, split into separate services that share one sign-in.
 
-### connlog.com
+- Designed the service architecture: a hub that gives each user their tools, an identity service for single sign-on that I’m developing into an OpenID Connect provider, and the tools themselves.
+- Built a typed route factory for roughly 500 API routes. Each route declares its permissions and schemas, input is validated before the handler runs, and one error funnel turns service, validation and database errors into consistent HTTP responses.
+- Moved 361 route files onto it in a single change: 287 try/catch blocks and 2,690 lines removed, about 1,500 lines of tests added.
+- Designed the partner portal: case assignment to partner companies, activity history, configurable SLAs and templated notifications.
+- Designed the Exact Online integration around its limit of 5,000 API calls per day: webhooks mark records as stale and a batched sync refreshes them.
+- Releases go through canary and beta environments before production.
 
-[![connlog](https://img.shields.io/badge/connlog.com-In_Development-10b981?style=for-the-badge)](https://connlog.com)
+### On-premises infrastructure
 
-Connection logging and observability for self-hosted infrastructure. Built for people who run their own servers and want clear visibility into what's happening — without shipping data to third parties.
+<sub>Proxmox VE, LXC, pfSense, nginx, GitHub Actions, Debian</sub>
 
-- Real-time connection monitoring and logging
-- Built with TypeScript, Next.js, and PostgreSQL
-- Designed for self-hosted deployments
-- Privacy-first — your data stays on your machines
+The environment the platform and the company’s internal services run on.
 
-### Other Domains
+- Proxmox VE hosts running the platform, its PostgreSQL databases and internal services as containers and virtual machines, on a network segmented into separate VLANs for the reverse proxy, databases, CI and applications.
+- Self-hosted GitHub Actions runners in LXC containers, each with its own PostgreSQL instance for integration tests.
+- Moving file attachments to self-hosted, S3-compatible object storage (Garage).
+- Planning the network’s extension to a second host through a managed core switch.
+- Manage access to the company’s GitHub organisation with team-based permissions.
 
-I own a handful of domains for current and future projects:
+### Industrial automation
 
-| Domain | Focus |
-| :----- | :---- |
-| [vulnbee.com](https://vulnbee.com) | Security tooling |
-| [bugrepo.com](https://bugrepo.com) | Vulnerability management |
-| [inn.sh](https://inn.sh) | Short links / utility |
+<sub>Z-LASER ZLP, Siemens LOGO!, Omron</sub>
 
----
-
-## Stack
-
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
-![nginx](https://img.shields.io/badge/nginx-009639?style=flat-square&logo=nginx&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-
-TypeScript end-to-end, self-hosted on hardened infrastructure. I run my own servers, manage my own deployments, and keep things locked down.
-
-More in [stack.md](stack.md).
-
----
+- Building a lightweight API that talks to Z-LASER’s ZLP-Service directly, so a ZLP1 laser projector can project a selected component into a configured workspace.
+- Converting a legacy Omron PLC program to a Siemens LOGO! controller with identical behaviour.
 
 ## Projects
 
-See [projects.md](projects.md) for a full breakdown of active and incubating work.
+### [connlog](https://connlog.com)
 
----
+<sub>Live. Rust agent, open source (MIT)</sub>
 
-## GitHub Stats
+Server monitoring without the learning curve, for Linux, Proxmox and OPNsense servers. A small agent installs with one command and reports heartbeats and system metrics. When a server stops responding, connlog alerts you, and its flight recorder shows whether the cause was a crash or power loss, a clean reboot or a network outage.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Peckage&show_icons=true&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Peckage&show_icons=true&hide_border=true" />
-  <img align="center" src="https://github-readme-stats.vercel.app/api?username=Peckage&show_icons=true&theme=github_dark&hide_border=true" />
-</picture>
+- More than 9 million heartbeats processed.
+- Hosted in Germany, with a data processing agreement per workspace.
+- Free for up to five servers.
+- A mobile app for alerts is in development (React Native, Expo).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Peckage&layout=compact&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Peckage&layout=compact&hide_border=true" />
-  <img align="center" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Peckage&layout=compact&theme=github_dark&hide_border=true" />
-</picture>
+## Stack
 
----
+| Area | Tools |
+| :--- | :---- |
+| Languages | TypeScript, Python, Rust, Shell |
+| Web | Next.js (App Router), React, Tailwind CSS, Prisma, Zod, Vitest, Biome, React Native |
+| Data | PostgreSQL, S3-compatible object storage |
+| Infrastructure | Proxmox VE, LXC, Docker, pfSense, nginx, GitHub Actions, Cloudflare, Debian, Alpine Linux |
+| Identity | Single sign-on, OpenID Connect, TOTP two-factor, Active Directory, Microsoft Entra ID |
+| Integrations | Exact Online, Microsoft 365 |
+| Industrial | Z-LASER ZLP, Siemens LOGO!, Omron PLC |
 
-## Links
+## Certification
 
-[![GitHub](https://img.shields.io/badge/GitHub-Peckage-181717?style=flat-square&logo=github)](https://github.com/Peckage)
-[![connlog](https://img.shields.io/badge/connlog.com-10b981?style=flat-square)](https://connlog.com)
+<a href="https://www.credly.com/badges/a6bda67e-3f5f-4676-bd97-8fb430008759/public_url"><img src="assets/nis2-lead-implementor.png" alt="NIS2 Lead Implementor" width="100"></a>
 
-- [now.md](now.md) — what I'm focused on right now
-- [stack.md](stack.md) — tools and technologies
-- [projects.md](projects.md) — active and incubating work
-- [links.md](links.md) — all domains and profiles
+## How I work
+
+- **Correctness and security first.** Then maintainability, then speed.
+- **Finish migrations.** When a pattern changes, every instance moves with it. A half-migrated codebase is worse than either version.
+- **Fix the cause, not the symptom.** Trace the real execution path, test the hypothesis, verify the fix.
+- **Measure before optimising.** Boring, production-ready code beats clever code.
